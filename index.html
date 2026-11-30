@@ -116,6 +116,8 @@ summary{font-weight:600;cursor:pointer;min-height:28px}details p{margin:8px 0 0;
 .welcome{flex:1;overflow-y:auto;background:linear-gradient(180deg,#0b4332e6,#0b4332b3 45%,#0b4332f2),url(aerial.jpg) center/cover;color:#fff;padding:40px 22px 24px;display:grid;align-content:start;gap:18px}
 .welcome h1{font-size:52px;margin:0;line-height:1}.welcome .chip{background:#ffffff14;border-color:#ffffff40;color:#fff}
 .welcome .chip[aria-pressed=true]{background:#fff;color:var(--deep)}
+.wname{width:100%;min-height:52px;border-radius:14px;border:1.5px solid #ffffff55;background:#ffffff1a;color:#fff;padding:12px 14px;font-size:17px}.wname::placeholder{color:#ffffffaa}.wname:focus{outline:3px solid #BBF7BB;outline-offset:1px}
+.welcome .btn:disabled{opacity:.55}
 .welcome .btn{background:#fff;color:var(--deep)}
 .sample{font-size:.7em;color:var(--soft);text-align:center;margin-top:16px}
 
@@ -247,36 +249,36 @@ const KITS=[
 {id:'garden',ic:'garden',ar:'ترتيب الحديقة',en:'Tidy the garden',tools:['mower','ladder']}];
 
 const S={ar:{
-hi:'مساء الخير، أم خالد',sub:'خزانة خزام - المبنى ٣ · مفتوحة ٢٤ ساعة',search:'ابحث عن أداة… مثل دريل، سلم',task:'وش تبي تسوي اليوم؟',kitNote:'عُدّة كاملة مع شرح',
+wName:'وش اسمك؟',wNamePh:'اكتب اسمك الأول',nameL:'الاسم',noPast:'ما فيه حجوزات سابقة للحين.',noFam:'ما أضفت أحد للحين. تقدر تضيف شخص يستلم عنك من صفحة الحجز.',sub:'خزانة خزام - المبنى ٣ · مفتوحة ٢٤ ساعة',search:'ابحث عن أداة… مثل دريل، سلم',task:'وش تبي تسوي اليوم؟',kitNote:'عُدّة كاملة مع شرح',
 all:'كل الأدوات',avail:'متوفر',none:'غير متوفر الآن',notify:'نبّهني لما يتوفر',perDay:'ر.س / يوم',sar:'ر.س',
 season:'قرّب العيد، وقت التنظيف؟',seasonP:'جهاز الضغط متاح للحجز المسبق',book:'احجز',reqTitle:'ما لقيت الأداة؟',reqP:'اطلبها وصوّت، والأكثر طلباً نضيفه للخزانة',reqBtn:'اطلب أداة',
 tHome:'الرئيسية',tMine:'حجوزاتي',tHelp:'مساعدة',tMe:'حسابي',
 weight:'الوزن',kg:'كغ',deposit:'تأمين مسترد',noDep:'بدون تأمين',levelL:'الصعوبة',lv:['سهل للمبتدئ','متوسط','يحتاج خبرة'],
 how:'كيف تستخدمها بأمان',video:'شاهد فيديو قصير (٩٠ ثانية)، بالعربي ومع ترجمة',where:'مكان الاستلام: خزانة خزام، المبنى ٣، بجانب المصلى. الخزانة على ارتفاع مناسب لمستخدمي الكراسي المتحركة.',
-heavy:'الأداة ثقيلة. نقدر نوصلها لباب البيت بـ١٠ ر.س إضافية.',
+heavy:'الأداة ثقيلة. نقدر نوصّلها لباب البيت بـ١٠ ر.س إضافية.',
 bookT:'حجز الأداة',when:'متى تستلم؟',days:'كم يوم تحتاجها؟',d:['يوم','يومين','٣ أيام'],who:'مين بيستلم؟',me:'أنا',fam:'شخص من العائلة',famName:'اسم الشخص',famPh:'مثلاً: خالد',famNote:'يوصله رمز استلام خاص فيه برسالة نصية. ما يحتاج تطبيق.',
 deliv:'توصيل لباب البيت (+١٠ ر.س)',rent:'الإيجار',delivL:'التوصيل',dep2:'تأمين (يرجع لك)',total:'الإجمالي',
-termsT:'قبل ما تأكد، باختصار:',terms:['عندك مهلة ٢٤ ساعة بعد موعد الإرجاع بدون أي رسوم.','بعدها ١.٥ ضعف سعر اليوم عن كل يوم تأخير، وما تتجاوز قيمة الأداة.','ما يتوقف حسابك إلا إذا تأخرت أكثر من ٣ أيام.','الاستهلاك الطبيعي ما نحاسبك عليه. نصوّر الأداة عند الاستلام والإرجاع عشان حقك وحقنا.'],
+termsT:'قبل ما تأكد، باختصار:',terms:['عندك مهلة ٢٤ ساعة بعد موعد الإرجاع بدون أي رسوم.','بعدها رسوم تأخير تساوي ١.٥ ضعف سعر اليوم عن كل يوم، ولا تتجاوز قيمة الأداة.','ما يتوقف حسابك إلا إذا تأخرت أكثر من ٣ أيام.','الاستهلاك الطبيعي ما نحاسبك عليه. نصوّر الأداة عند الاستلام والإرجاع عشان حقك وحقنا.'],
 agree:'فهمت وأوافق',confirm:'تأكيد الحجز',pay:'الدفع عند الاستلام بمدى أو Apple Pay',
 today:'اليوم',tomorrow:'بكرة',after:'بعد بكرة',
-doneT:'تم الحجز',doneP:'افتح الخزانة بالرمز أو امسح الكود عند الشاشة',locker:'خزانة خزام · المبنى ٣',door:'الباب',due:'الإرجاع قبل',shareCode:'انسخ الرمز وأرسله لشخص يستلم عنك',copied:'تم نسخ الرمز',remind:'بنذكّرك قبل الموعد بيوم وقبل ساعتين',goMine:'روح لحجوزاتي',
-mineT:'حجوزاتي',active:'الحجوزات الحالية',past:'السابقة',ret:'إرجاع الأداة',ext:'تمديد يوم',left:'باقي',hours:'ساعة',noneYet:'ما عندك حجوزات حالياً. احجز أول أداة من الرئيسية.',returned:'تم الإرجاع',
+doneT:'تم الحجز',doneP:'افتح الخانة بالرمز، أو امسح الكود عند شاشة الخزانة',locker:'خزانة خزام · المبنى ٣',door:'الباب',due:'الإرجاع قبل',shareCode:'انسخ الرمز وأرسله لشخص يستلم عنك',copied:'تم نسخ الرمز',remind:'بنذكّرك قبل الموعد بيوم وقبل ساعتين',goMine:'افتح حجوزاتي',
+mineT:'حجوزاتي',active:'الحجوزات الحالية',past:'السابقة',ret:'إرجاع الأداة',ext:'تمديد يوم',left:'باقي',hours:'ساعة',noneYet:'ما عندك حجوزات للحين. احجز أول أداة من الرئيسية.',returned:'تم الإرجاع',
 retT:'إرجاع الأداة',ret1:'١. صوّر الأداة',ret1p:'اضغط هنا وصوّر الأداة كاملة',ret2:'٢. تأكد من التالي',chk:['رجّعت كل القطع والملحقات','نظّفت الأداة من الغبار أو الماء','الأداة تشتغل طبيعي'],
-prob:'صار فيها عطل أو خلل؟',probP:'بلّغنا بصراحة، الأعطال العادية من الاستهلاك ما تنحسب عليك.',probBtn:'أبلّغ عن مشكلة',probDone:'وصلنا البلاغ. شكراً لصدقك.',
-ret3:'٣. ضعها في الباب',retBtn:'تم، سكّرت الباب',thanks:'شكراً! رجعت في وقتها',pts:'+١٠ نقاط',saveP:'وفّرت تقريباً',
+prob:'صار فيها عطل أو خلل؟',probP:'بلّغنا بصراحة، الأعطال العادية من الاستهلاك ما تنحسب عليك.',probBtn:'أبلّغ عن مشكلة',probDone:'وصلنا بلاغك، شكراً على صراحتك.',
+ret3:'٣. رجّعها في الخانة وسكّر الباب',retBtn:'تم، سكّرت الباب',thanks:'شكراً! رجّعتها في وقتها',pts:'+١٠ نقاط',saveP:'وفّرت تقريباً',
 helpT:'المساعدة',call:'كلّمنا: 920000000 (من ٨ص إلى ١٠م)',wa:'أو واتساب على نفس الرقم',vids:'فيديوهات قصيرة',vlist:['كيف تحجز وتستلم من الخزانة','كيف ترجّع الأداة وتصوّرها','كيف توكّل أحد يستلم عنك'],faq:'أسئلة شائعة',
 q:[['وش يصير لو تأخرت؟','عندك ٢٤ ساعة مهلة، وبعدها رسوم بسيطة لها سقف. ولو عندك ظرف تواصل معنا ونتفاهم.'],['لو الأداة خربت معي؟','الاستهلاك الطبيعي ما تدفع عليه. التلف الكبير نقارنه بالصور ونتواصل معك قبل أي خصم.'],['أقدر أخلي السائق أو العاملة يستلمون؟','إيه، من صفحة الحجز اختر شخص من العائلة واكتب اسمه، ويوصله رمز خاص فيه.'],['ما أعرف أستخدم الأداة؟','كل أداة معها خطوات وفيديو، ولو تحتاج، نقدر نرتّب لك فني من المجتمع بسعر مخفض.']],
-meT:'حسابي',impact:'أثرك',saved:'وفّرت',notBought:'أدوات ما اشتريتها',points:'نقاطك',ptsP:'٣٠ نقطة وتصير مستعير موثوق: مدة أطول وأدوات أكثر',
-access:'سهولة الاستخدام',size:'حجم الخط',sizes:['عادي','كبير','كبير جداً'],hc:'تباين عالي',calm:'تقليل الحركة',langL:'اللغة',familyT:'أفراد مسموح لهم الاستلام',addFam:'إضافة شخص',notif:'تذكير قبل موعد الإرجاع',season2:'تنبيهات المواسم (العيد، الصيف)',
+meT:'حسابي',impact:'أثرك',saved:'وفّرت',notBought:'أدوات ما اشتريتها',points:'نقاطك',ptsP:'اجمع ٣٠ نقطة وتصير «مستعير موثوق»: مدة أطول وأدوات أكثر',
+access:'سهولة الاستخدام',size:'حجم الخط',sizes:['عادي','كبير','كبير جداً'],hc:'تباين عالٍ',calm:'تقليل الحركة',langL:'اللغة',familyT:'أفراد مسموح لهم الاستلام',addFam:'إضافة شخص',notif:'تذكير قبل موعد الإرجاع',season2:'تنبيهات المواسم (العيد، الصيف)',
 reqT:'اطلب أداة',reqName:'وش الأداة؟',reqPh:'مثلاً: خلاط إسمنت',send:'أرسل الطلب',votes:'الأكثر طلباً من جيرانك',vote:'أبيها',voted:'صوّتت',reqDone:'وصل طلبك',
 welcome:'أدواتك وقت حاجتك',wP:'استعر أدوات البيت من خزانة في حيّك، بدل ما تشتريها وتخزّنها.',wLang:'اختر اللغة',wSize:'اختر حجم الخط المريح لك',start:'ابدأ',wNafath:'الدخول برقم الجوال (رمز تحقق)',
 sample:'نموذج أولي، والأسعار والبيانات للتوضيح فقط',
-introT:'كيف تشتغل عُدّة',st1:'احجز من التطبيق',st2:'امسح الرمز عند الخزانة',st3:'افتح واستلم أداتك',scan:'امسح',okB2:'تم · B2',
-askT:'تسمح بتثبيت عُدّة على جوالك؟',askP:'بتنضاف أيقونة عُدّة لشاشتك الرئيسية وتفتح مثل أي تطبيق، بدون متجر تطبيقات وبحجم صغير جداً.',allow:'نعم، ثبّت',notNow:'ليس الآن',
+introT:'كيف يشتغل عُدّة',st1:'احجز من التطبيق',st2:'امسح الرمز عند الخزانة',st3:'افتح واستلم أداتك',scan:'امسح',okB2:'تم · B2',
+askT:'تسمح بتثبيت عُدّة على جوالك؟',askP:'بنضيف أيقونة عُدّة لشاشتك الرئيسية، ويفتح معك مثل أي تطبيق، بدون متجر تطبيقات وبحجم صغير جداً.',allow:'نعم، ثبّت',notNow:'ليس الآن',
 instT:'ثبّت عُدّة على شاشتك الرئيسية',instP:'يفتح مثل التطبيق، بدون متجر تطبيقات',instBtn:'ثبّت التطبيق',later:'لاحقاً',
-iosT:'ثبّت عُدّة على الآيفون في خطوتين',ios1:'اضغط زر المشاركة',ios1b:'في أسفل Safari',ios2:'اختر «إضافة إلى الشاشة الرئيسية»',ios2b:'ثم اضغط «إضافة»',iosSafari:'افتح الرابط في Safari لتقدر تثبّته',ok:'تمام'},
+iosT:'ثبّت عُدّة على الآيفون في خطوتين',ios1:'اضغط زر المشاركة',ios1b:'في أسفل Safari',ios2:'اختر «إضافة إلى الشاشة الرئيسية»',ios2b:'ثم اضغط «إضافة»',iosSafari:'افتح الرابط في Safari عشان تقدر تثبّته',ok:'تمام'},
 en:{
-hi:'Good evening, Um Khalid',sub:'Khuzam locker, Building 3 · open 24h',search:'Search tools… e.g. drill, ladder',task:'What are you doing today?',kitNote:'Full kit with guide',
+wName:'What is your name?',wNamePh:'Your first name',nameL:'Name',noPast:'No past bookings yet.',noFam:'No one added yet. You can add someone to pick up for you when booking.',sub:'Khuzam locker, Building 3 · open 24h',search:'Search tools… e.g. drill, ladder',task:'What are you doing today?',kitNote:'Full kit with guide',
 all:'All tools',avail:'Available',none:'Not available now',notify:'Notify me',perDay:'SAR / day',sar:'SAR',
 season:'Eid is coming. Time to clean?',seasonP:'Pre-book the pressure washer',book:'Book',reqTitle:"Can't find a tool?",reqP:'Request it and vote; top requests get added',reqBtn:'Request a tool',
 tHome:'Home',tMine:'My bookings',tHelp:'Help',tMe:'Account',
@@ -306,12 +308,13 @@ instT:'Add Oddah to your home screen',instP:'Opens like an app, no app store nee
 iosT:'Install Oddah on iPhone in 2 steps',ios1:'Tap the Share button',ios1b:'at the bottom of Safari',ios2:'Choose “Add to Home Screen”',ios2b:'then tap “Add”',iosSafari:'Open this link in Safari to install it',ok:'Got it'}};
 
 let st={view:'welcome',lang:'ar',size:0,hc:false,calm:false,tool:null,kit:null,q:'',day:0,dur:0,who:0,fam:'',deliv:false,agree:false,
- bookings:[{id:'b0',tool:'ladder',door:'A07',pin:'5129',due:Date.now()+30*3600e3,done:false}],history:[{tool:'glue',save:115},{tool:'drill',save:425}],
- points:20,photo:null,checks:[0,0,0],probSent:false,notif:true,season:true,family:['خالد','Maria'],
+ name:'',bookings:[],history:[],
+ points:0,photo:null,checks:[0,0,0],probSent:false,notif:true,season:true,family:[],
  req:[{ar:'خلاط إسمنت',en:'Cement mixer',v:14},{ar:'منشار كهربائي',en:'Electric saw',v:11},{ar:'معدات تخييم',en:'Camping gear',v:9}],voted:{}};
 try{const s=JSON.parse(localStorage.getItem('oddah')||'null');if(s){Object.assign(st,s)}}catch(e){}
-const save=()=>{try{localStorage.setItem('oddah',JSON.stringify({lang:st.lang,size:st.size,hc:st.hc,calm:st.calm,seen:true}))}catch(e){}};
-if(st.seen)st.view='home';
+const save=()=>{try{localStorage.setItem('oddah',JSON.stringify({lang:st.lang,size:st.size,hc:st.hc,calm:st.calm,seen:st.seen,name:st.name,bookings:st.bookings,history:st.history,points:st.points,family:st.family,notif:st.notif,season:st.season}))}catch(e){}};
+if(st.seen&&st.name)st.view='home';else st.seen=false;
+const greet=()=>{const h=new Date().getHours(),n=(st.name||'').trim();return (st.lang==='ar'?(h<12?'صباح الخير':'مساء الخير'):(h<12?'Good morning':'Good evening'))+(n?'، '.replace('، ',st.lang==='ar'?'، ':', ')+n:'')};
 const T=k=>S[st.lang][k];
 const tool=id=>TOOLS.find(t=>t.id===id);
 const nm=t=>t[st.lang];
@@ -560,10 +563,11 @@ welcome:()=>`<div class="welcome"><div><h1>عُدّة</h1><p style="margin:4px 0
  <div><b style="font-size:1.3em">${T('welcome')}</b><p style="opacity:.85;margin:6px 0 0">${T('wP')}</p></div>
  <div><p style="margin:0 0 8px">${T('wLang')}</p><div class="chips"><button class="chip" data-set="lang:ar" aria-pressed="${st.lang==='ar'}">العربية</button><button class="chip" data-set="lang:en" aria-pressed="${st.lang==='en'}">English</button></div></div>
  <div><p style="margin:0 0 8px">${T('wSize')}</p><div class="chips">${T('sizes').map((s,i)=>`<button class="chip" data-set="size:${i}" aria-pressed="${st.size===i}" style="font-size:${[15,18,21][i]}px">${s}</button>`).join('')}</div></div>
- ${installCard(true)}<button class="btn" data-act="start">${T('start')}</button><p class="center" style="margin:0;opacity:.75;font-size:.8em">${T('wNafath')}</p></div>`,
+ <div><label for="wname" style="display:block;margin:0 0 8px">${T('wName')}</label><input id="wname" class="wname" autocomplete="given-name" maxlength="30" placeholder="${T('wNamePh')}" value="${(st.name||'').replace(/"/g,'&quot;')}"></div>
+ ${installCard(true)}<button class="btn" data-act="start" ${(st.name||'').trim()?'':'disabled'}>${T('start')}</button><p class="center" style="margin:0;opacity:.75;font-size:.8em">${T('wNafath')}</p></div>`,
 home:()=>{const q=st.q.trim().toLowerCase();const list=TOOLS.filter(t=>!q||t.ar.includes(q)||t.en.toLowerCase().includes(q));
  const kitTools=st.kit?KITS.find(k=>k.id===st.kit).tools:null;
- return top(T('hi'),T('sub'))+`<main>${installCard(false)}${intro3dHTML()}
+ return top(greet(),T('sub'))+`<main>${installCard(false)}${intro3dHTML()}
  <label class="search">${ICON.search}<input id="q" type="search" placeholder="${T('search')}" value="${st.q.replace(/"/g,'&quot;')}" aria-label="${T('search')}"></label>
  ${!q?`<h3>${T('task')}</h3><div class="kits">${KITS.map(k=>`<button class="kit" data-kit="${k.id}" aria-pressed="${st.kit===k.id}" style="${st.kit===k.id?'outline:2px solid var(--green)':''}">${ICON[k.ic]}<span><b>${nm(k)}</b><br><small>${k.tools.map(i=>nm(tool(i))).join(' + ')}</small></span></button>`).join('')}</div>
  ${st.season?`<h3></h3><div class="banner"><span><b>${T('season')}</b><p>${T('seasonP')}</p></span><button class="btn small" style="background:#fff;color:var(--deep)" data-tool="washer">${T('book')}</button></div>`:''}`:''}
@@ -584,7 +588,7 @@ book:()=>{const t=tool(st.tool||'drill'),dd=st.dur+1,rent=t.day*dd,del=st.deliv?
  return top(T('bookT'),nm(t),'tool')+`<main>
  <h3 style="margin-top:4px">${T('when')}</h3><div class="chips">${[T('today'),T('tomorrow'),T('after')].map((x,i)=>`<button class="chip" data-set="day:${i}" aria-pressed="${st.day===i}">${x}</button>`).join('')}</div>
  <h3>${T('days')}</h3><div class="chips">${T('d').map((x,i)=>`<button class="chip" data-set="dur:${i}" aria-pressed="${st.dur===i}">${x}</button>`).join('')}</div>
- <h3>${T('who')}</h3><div class="chips"><button class="chip" data-set="who:0" aria-pressed="${st.who===0}">${T('me')}</button><button class="chip" data-set="who:1" aria-pressed="${st.who===1}">${T('fam')}</button></div>
+ <h3>${T('who')}</h3><div class="chips"><button class="chip" data-set="who:0" aria-pressed="${st.who===0}">${T('me')}${st.name?' ('+st.name+')':''}</button><button class="chip" data-set="who:1" aria-pressed="${st.who===1}">${T('fam')}</button></div>
  ${st.who===1?`<div class="field" style="margin-top:12px"><label for="fam">${T('famName')}</label><input id="fam" value="${st.fam.replace(/"/g,'&quot;')}" placeholder="${T('famPh')}"><small style="color:var(--soft)">${T('famNote')}</small></div>`:''}
  <label class="check"><input type="checkbox" data-tog="deliv" ${st.deliv?'checked':''}><span>${T('deliv')}</span></label>
  <div class="card sum"><div><span>${T('rent')} (${T('d')[st.dur]})</span><b>${num(rent)} ${T('sar')}</b></div>${del?`<div><span>${T('delivL')}</span><b>${num(del)} ${T('sar')}</b></div>`:''}${t.dep?`<div><span>${T('dep2')}</span><b>${num(t.dep)} ${T('sar')}</b></div>`:''}<div class="tot"><span>${T('total')}</span><span>${num(tot)} ${T('sar')}</span></div><small style="color:var(--soft)">${T('pay')}</small></div>
@@ -605,7 +609,7 @@ mine:()=>{const act=st.bookings.filter(b=>!b.done);return top(T('mineT'))+`<main
  return `<div class="card" style="margin-bottom:10px"><div style="display:flex;gap:12px;align-items:center"><span class="ic" style="width:48px;height:48px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--green)">${ICON[t.ic]}</span><div style="flex:1"><b>${nm(t)}</b><br><small style="color:var(--soft)">${T('door')} ${b.door} · PIN ${b.pin}</small></div><b style="white-space:nowrap">${num(h)} ${T('hours')} ${T('left')}</b></div>
  <div class="meter"><i style="width:${pc}%"></i></div><small style="color:var(--soft)">${T('due')}: ${fmt(b.due)}</small>
  <div class="two" style="margin-top:12px"><button class="btn alt small" data-ext="${b.id}">${T('ext')}</button><button class="btn small" data-ret="${b.id}">${T('ret')}</button></div></div>`}).join(''):`<p class="empty">${T('noneYet')}</p>`}
- <h3>${T('past')}</h3><div class="card">${st.history.map(h=>`<div class="row2"><span>${nm(tool(h.tool))}</span><span class="tag ok">${T('returned')}</span></div>`).join('')}</div></main>`+tabs()},
+ <h3>${T('past')}</h3><div class="card">${st.history.length?st.history.map(h=>`<div class="row2"><span>${nm(tool(h.tool))}</span><span class="tag ok">${T('returned')}</span></div>`).join(''):`<p style="margin:0;color:var(--soft);font-size:.9em">${T('noPast')}</p>`}</div></main>`+tabs()},
 return:()=>{const b=st.bookings.find(x=>x.id===st.ret)||st.bookings[0];const t=tool(b.tool);const ok=st.photo&&st.checks.every(Boolean);
  return top(T('retT'),nm(t)+' · '+T('door')+' '+b.door,'mine')+`<main>
  <h3 style="margin-top:4px">${T('ret1')}</h3><label class="photo">${st.photo?`<img src="${st.photo}" alt="">`:`<span>📷<br>${T('ret1p')}</span>`}<input type="file" accept="image/*" capture="environment" id="ph" aria-label="${T('ret1p')}"></label>
@@ -618,14 +622,14 @@ thanks:()=>top(T('thanks'))+`<main class="center"><div class="hero" style="margi
 help:()=>top(T('helpT'))+`<main><div class="card"><b>${T('call')}</b><p style="margin:4px 0 0;color:var(--soft)">${T('wa')}</p></div>
  <h3>${T('vids')}</h3><div class="tools">${T('vlist').map(v=>`<button class="tool" style="grid-template-columns:44px minmax(0,1fr)"><span class="ic" style="width:44px;height:44px">▶</span><b>${v}</b></button>`).join('')}</div>
  <h3>${T('faq')}</h3>${T('q').map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</main>`+tabs(),
-me:()=>{const saved=st.history.reduce((a,h)=>a+h.save,0);return top(T('meT'))+`<main>
+me:()=>{const saved=st.history.reduce((a,h)=>a+h.save,0);return top(T('meT'),st.name)+`<main><div class="field"><label for="mname">${T('nameL')}</label><input id="mname" maxlength="30" value="${(st.name||'').replace(/"/g,'&quot;')}"></div>
  <h3 style="margin-top:4px">${T('impact')}</h3><div class="two"><div class="stat"><b>${num(saved)} ${T('sar')}</b><small>${T('saved')}</small></div><div class="stat"><b>${num(st.history.length)}</b><small>${T('notBought')}</small></div></div>
  <div class="stat" style="margin-top:10px"><small>${T('points')}</small><b>${num(st.points)} / ${num(30)}</b><div class="meter"><i style="width:${Math.min(100,st.points/30*100)}%"></i></div><small>${T('ptsP')}</small></div>
  <h3>${T('access')}</h3><div class="card">
  <div style="padding:6px 0 10px"><span>${T('size')}</span><div class="chips" style="margin-top:8px">${T('sizes').map((s,i)=>`<button class="chip" data-set="size:${i}" aria-pressed="${st.size===i}">${s}</button>`).join('')}</div></div>
  ${sw('hc',T('hc'))}${sw('calm',T('calm'))}
  <div class="row2"><span>${T('langL')}</span><div class="chips"><button class="chip" data-set="lang:ar" aria-pressed="${st.lang==='ar'}">العربية</button><button class="chip" data-set="lang:en" aria-pressed="${st.lang==='en'}">English</button></div></div></div>
- <h3>${T('familyT')}</h3><div class="card">${st.family.map(f=>`<div class="row2"><span>${f}</span><span class="tag ok">✓</span></div>`).join('')}<button class="btn alt small" style="width:100%;margin-top:8px" data-go="book">${T('addFam')}</button></div>
+ <h3>${T('familyT')}</h3><div class="card">${st.family.length?st.family.map(f=>`<div class="row2"><span>${f}</span><span class="tag ok">✓</span></div>`).join(''):`<p style="margin:0;color:var(--soft);font-size:.9em">${T('noFam')}</p>`}<button class="btn alt small" style="width:100%;margin-top:8px" data-go="book">${T('addFam')}</button></div>
  <h3></h3><div class="card">${sw('notif',T('notif'))}${sw('season',T('season2'))}</div></main>`+tabs()},
 req:()=>top(T('reqT'),'','home')+`<main><form id="rf"><div class="field"><label for="rn">${T('reqName')}</label><input id="rn" placeholder="${T('reqPh')}"></div><button class="btn">${T('send')}</button></form>
  <h3>${T('votes')}</h3><div class="card">${st.req.map((r,i)=>`<div class="row2"><span><b>${r[st.lang]}</b><br><small style="color:var(--soft)">${num(r.v+(st.voted[i]?1:0))}</small></span><button class="chip" data-vote="${i}" aria-pressed="${!!st.voted[i]}">${st.voted[i]?T('voted'):T('vote')}</button></div>`).join('')}</div></main>`+tabs()};
@@ -639,7 +643,7 @@ function qr(seed){let s=+seed,c='';const n=21,u=7;const R=()=>(s=(s*9301+49297)%
 let tt;function toast(m){let e=app.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';app.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 
 function apply(){const r=document.documentElement;r.lang=st.lang;r.dir=st.lang==='ar'?'rtl':'ltr';r.classList.toggle('big',st.size===1);r.classList.toggle('huge',st.size===2);r.classList.toggle('hc',st.hc);r.classList.toggle('calm',st.calm)}
-function render(focus){apply();app.innerHTML=(V[st.view]||V.home)();drawIndex();mount3d();
+function render(focus){apply();if(st.seen)save();app.innerHTML=(V[st.view]||V.home)();drawIndex();mount3d();
  if(focus){const e=document.getElementById(focus);if(e){e.focus();const v=e.value;e.value='';e.value=v}}
  try{if(location.hash.slice(1)!==st.view)history.replaceState(null,'','#'+st.view)}catch(e){}}
 function go(v){st.view=v;if(v==='book'&&!st.tool)st.tool='drill';render();const m=app.querySelector('main');if(m)m.scrollTop=0}
@@ -655,7 +659,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-too
  else if(d.vote){st.voted[d.vote]=!st.voted[d.vote];render()}
  else if(d.act){const a=d.act;
   if(a==='lang'){st.lang=st.lang==='ar'?'en':'ar';save();render()}
-  if(a==='start'){st.seen=true;save();go('home')}
+  if(a==='start'){if(!(st.name||'').trim()){const i=document.getElementById('wname');i&&i.focus();return}st.seen=true;save();go('home')}
   if(a==='install'&&deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;render()})}
   if(a==='i3dToggle'){I3D.on=!I3D.on;b.textContent=I3D.on?'❚❚':'▶'}
   if(a==='instLater'){instHidden=true;render()}
@@ -674,7 +678,7 @@ document.addEventListener('change',e=>{const d=e.target.dataset;
  if(d.tog){st[d.tog]=e.target.checked;render()}
  if(d.chk){st.checks[+d.chk]=e.target.checked?1:0;render()}
  if(e.target.id==='ph'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{st.photo=r.result;render()};r.readAsDataURL(e.target.files[0])}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;render('q')}if(e.target.id==='fam'){st.fam=e.target.value;const b=app.querySelector('[data-act=confirm]');if(b)b.disabled=!(st.agree&&st.fam.trim())}});
+document.addEventListener('input',e=>{if(e.target.id==='wname'||e.target.id==='mname'){st.name=e.target.value;const b=app.querySelector('[data-act=start]');if(b)b.disabled=!st.name.trim();if(e.target.id==='mname')save();return}if(e.target.id==='q'){st.q=e.target.value;render('q')}if(e.target.id==='fam'){st.fam=e.target.value;const b=app.querySelector('[data-act=confirm]');if(b)b.disabled=!(st.agree&&st.fam.trim())}});
 document.addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('rn');if(i&&i.value.trim()){st.req.unshift({ar:i.value.trim(),en:i.value.trim(),v:0});st.voted[0]=true;const nv={};Object.keys(st.voted).forEach(k=>nv[+k+1]=st.voted[k]);nv[0]=true;st.voted=nv;render();toast(T('reqDone'))}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==st.view){if(h==='done'&&!st.bookings.length)return;st.view=h;render()}});
 const h0=location.hash.slice(1);if(V[h0]&&h0!=='thanks')st.view=h0;
