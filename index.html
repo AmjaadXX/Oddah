@@ -251,31 +251,23 @@ const TOOLS=[
 {id:'ladder',ic:'ladder',ar:'سلّم قابل للطي ٤ درجات',en:'Folding 4-step ladder',day:10,dep:0,kg:6,lvl:1,n:2,free:1,
  tipsAr:['افتح السلم كاملاً وتأكد إن القفل نازل.','ضعه على أرض مستوية.','لا تقف على آخر درجة.'],
  tipsEn:['Open fully and make sure the lock is down.','Place on level ground.','Never stand on the top step.']},
-{id:'washer',ic:'washer',ar:'جهاز تنظيف بضغط الماء',en:'Pressure washer',day:25,dep:100,kg:8,lvl:2,n:2,free:1,
- tipsAr:['وصّل خرطوم الماء أولاً ثم الكهرباء.','لا توجّه الرشاش على الناس أو الأفياش.','ابدأ بالفوهة العريضة.'],
- tipsEn:['Connect the water hose before the power.','Never aim at people or sockets.','Start with the wide nozzle.']},
 {id:'level',ic:'level',ar:'ميزان ماء',en:'Spirit level',day:5,dep:0,kg:.5,lvl:1,n:3,free:3,tipsAr:['ضع الميزان على السطح وانتظر الفقاعة تستقر في الوسط.'],tipsEn:['Lay it flat and wait for the bubble to settle in the middle.']},
-{id:'glue',ic:'glue',ar:'مسدس غراء حراري',en:'Hot glue gun',day:5,dep:0,kg:.4,lvl:1,n:2,free:2,tipsAr:['انتظر ٣ دقائق حتى يسخن.','الرأس حار جداً، أبعده عن الأطفال.'],tipsEn:['Wait 3 minutes to heat up.','The tip is very hot; keep away from children.']},
-{id:'vac',ic:'vac',ar:'مكنسة رطب وجاف',en:'Wet & dry vacuum',day:20,dep:50,kg:7,lvl:1,n:1,free:1,tipsAr:['فرّغ الخزان بعد كل استخدام.'],tipsEn:['Empty the tank after each use.']},
-{id:'mower',ic:'mower',ar:'قصاصة عشب كهربائية',en:'Electric lawn mower',day:25,dep:100,kg:11,lvl:2,n:1,free:0,tipsAr:['نظّف الحديقة من الحجارة قبل القص.','افصل الكهرباء قبل تنظيف الشفرة.'],tipsEn:['Clear stones before mowing.','Unplug before touching the blade.']},
-{id:'tile',ic:'tile',ar:'قطّاعة بلاط يدوية',en:'Manual tile cutter',day:15,dep:50,kg:5,lvl:3,n:1,free:1,tipsAr:['ارسم خط القص واضغط بثبات مرة وحدة.'],tipsEn:['Mark the line and score once with steady pressure.']}];
-
+{id:'vac',ic:'vac',ar:'مكنسة رطب وجاف',en:'Wet & dry vacuum',day:20,dep:50,kg:7,lvl:1,n:1,free:1,tipsAr:['فرّغ الخزان بعد كل استخدام.'],tipsEn:['Empty the tank after each use.']},];
 const KITS=[
 {id:'hang',ic:'frame',ar:'تعليق لوحة أو ستارة',en:'Hang a frame or curtain',tools:['drill','level','ladder']},
-{id:'wash',ic:'clean',ar:'تنظيف الحوش والسيارة',en:'Wash the yard & car',tools:['washer','vac']},
+{id:'clean',ic:'clean',ar:'تنظيف بعد الأعمال',en:'Clean up after DIY',tools:['vac']},
 {id:'shelf',ic:'shelf',ar:'تركيب رف',en:'Put up a shelf',tools:['drill','level']},
-{id:'garden',ic:'garden',ar:'ترتيب الحديقة',en:'Tidy the garden',tools:['mower','ladder']}];
+{id:'decor',ic:'garden',ar:'تعليق زينة العيد',en:'Hang Eid decorations',tools:['ladder','drill']}];
 
 const S={ar:{
 wName:'وش اسمك؟',wNamePh:'اكتب اسمك الأول',nameL:'الاسم',noPast:'ما فيه حجوزات سابقة للحين.',noFam:'ما أضفت أحد للحين. تقدر تضيف شخص يستلم عنك من صفحة الحجز.',sub:'خزانة خزام - المبنى ٣ · مفتوحة ٢٤ ساعة',search:'ابحث عن أداة… مثل دريل، سلم',task:'وش تبي تسوي اليوم؟',kitNote:'عُدّة كاملة مع شرح',
 all:'كل الأدوات',avail:'متوفر',none:'غير متوفر الآن',notify:'نبّهني لما يتوفر',perDay:'ر.س / يوم',sar:'ر.س',
-season:'قرّب العيد، وقت التنظيف؟',seasonP:'جهاز الضغط متاح للحجز المسبق',book:'احجز',reqTitle:'ما لقيت الأداة؟',reqP:'اطلبها وصوّت، والأكثر طلباً نضيفه للخزانة',reqBtn:'اطلب أداة',
+season:'قرّب العيد، وقت تعليق الزينة؟',seasonP:'السلّم متاح للحجز المسبق',book:'احجز',reqTitle:'ما لقيت الأداة؟',reqP:'اطلبها وصوّت، والأكثر طلباً نضيفه للخزانة',reqBtn:'اطلب أداة',
 tHome:'الرئيسية',tMine:'حجوزاتي',tHelp:'مساعدة',tMe:'حسابي',
 weight:'الوزن',kg:'كغ',deposit:'تأمين مسترد',noDep:'بدون تأمين',levelL:'الصعوبة',lv:['سهل للمبتدئ','متوسط','يحتاج خبرة'],
 how:'كيف تستخدمها بأمان',video:'شاهد فيديو قصير (٩٠ ثانية)، بالعربي ومع ترجمة',where:'مكان الاستلام: خزانة خزام، المبنى ٣، بجانب المصلى. الخزانة على ارتفاع مناسب لمستخدمي الكراسي المتحركة.',
-heavy:'الأداة ثقيلة. نقدر نوصّلها لباب البيت بـ١٠ ر.س إضافية.',
 bookT:'حجز الأداة',when:'متى تستلم؟',days:'كم يوم تحتاجها؟',d:['يوم','يومين','٣ أيام'],who:'مين بيستلم؟',me:'أنا',fam:'شخص من العائلة',famName:'اسم الشخص',famPh:'مثلاً: خالد',famNote:'يوصله رمز استلام خاص فيه برسالة نصية. ما يحتاج تطبيق.',
-deliv:'توصيل لباب البيت (+١٠ ر.س)',rent:'الإيجار',delivL:'التوصيل',dep2:'تأمين (يرجع لك)',total:'الإجمالي',
+rent:'الإيجار',delivL:'التوصيل',dep2:'تأمين (يرجع لك)',total:'الإجمالي',
 termsT:'قبل ما تأكد، باختصار:',terms:['عندك مهلة ٢٤ ساعة بعد موعد الإرجاع بدون أي رسوم.','بعدها رسوم تأخير تساوي ١.٥ ضعف سعر اليوم عن كل يوم، ولا تتجاوز قيمة الأداة.','ما يتوقف حسابك إلا إذا تأخرت أكثر من ٣ أيام.','الاستهلاك الطبيعي ما نحاسبك عليه. نصوّر الأداة عند الاستلام والإرجاع عشان حقك وحقنا.'],
 agree:'فهمت وأوافق',confirm:'تأكيد الحجز',pay:'الدفع عند الاستلام بمدى أو Apple Pay',
 today:'اليوم',tomorrow:'بكرة',after:'بعد بكرة',
@@ -298,13 +290,12 @@ iosT:'ثبّت عُدّة على الآيفون في خطوتين',ios1:'اضغ�
 en:{
 wName:'What is your name?',wNamePh:'Your first name',nameL:'Name',noPast:'No past bookings yet.',noFam:'No one added yet. You can add someone to pick up for you when booking.',sub:'Khuzam locker, Building 3 · open 24h',search:'Search tools… e.g. drill, ladder',task:'What are you doing today?',kitNote:'Full kit with guide',
 all:'All tools',avail:'Available',none:'Not available now',notify:'Notify me',perDay:'SAR / day',sar:'SAR',
-season:'Eid is coming. Time to clean?',seasonP:'Pre-book the pressure washer',book:'Book',reqTitle:"Can't find a tool?",reqP:'Request it and vote; top requests get added',reqBtn:'Request a tool',
+season:'Eid is coming. Time to hang decorations?',seasonP:'Pre-book the ladder',book:'Book',reqTitle:"Can't find a tool?",reqP:'Request it and vote; top requests get added',reqBtn:'Request a tool',
 tHome:'Home',tMine:'My bookings',tHelp:'Help',tMe:'Account',
 weight:'Weight',kg:'kg',deposit:'Refundable deposit',noDep:'No deposit',levelL:'Difficulty',lv:['Beginner friendly','Medium','Needs experience'],
 how:'How to use it safely',video:'Watch a 90-second video (Arabic, with subtitles)',where:'Pickup: Khuzam locker, Building 3, next to the prayer room. Wheelchair-accessible height.',
-heavy:'This tool is heavy. We can deliver to your door for SAR 10 extra.',
 bookT:'Book the tool',when:'When will you pick it up?',days:'How many days?',d:['1 day','2 days','3 days'],who:'Who will pick it up?',me:'Me',fam:'A family member',famName:'Their name',famPh:'e.g. Khalid',famNote:'They get their own pickup code by SMS. No app needed.',
-deliv:'Door delivery (+SAR 10)',rent:'Rental',delivL:'Delivery',dep2:'Deposit (refunded)',total:'Total',
+rent:'Rental',delivL:'Delivery',dep2:'Deposit (refunded)',total:'Total',
 termsT:'Before you confirm, in short:',terms:['You have a 24-hour grace period after the due time, free.','After that, 1.5× the daily price per late day, never more than the tool is worth.','Your account is only paused if you are more than 3 days late.','Normal wear is on us. Photos at pickup and return protect both sides.'],
 agree:'I understand and agree',confirm:'Confirm booking',pay:'Pay at pickup with mada or Apple Pay',
 today:'Today',tomorrow:'Tomorrow',after:'Day after',
@@ -328,7 +319,7 @@ iosT:'Install Oddah on iPhone in 2 steps',ios1:'Tap the Share button',ios1b:'at 
 let st={view:'welcome',lang:'ar',size:0,hc:false,calm:false,tool:null,kit:null,q:'',day:0,dur:0,who:0,fam:'',deliv:false,agree:false,
  name:'',bookings:[],history:[],
  points:0,photo:null,checks:[0,0,0],probSent:false,notif:true,season:true,family:[],
- req:[{ar:'خلاط إسمنت',en:'Cement mixer',v:14},{ar:'منشار كهربائي',en:'Electric saw',v:11},{ar:'معدات تخييم',en:'Camping gear',v:9}],voted:{}};
+ req:[{ar:'صندوق عدة متكامل',en:'Complete toolbox',v:14},{ar:'عربة نقل (ترولي)',en:'Hand trolley',v:11},{ar:'معدات تخييم',en:'Camping gear',v:9}],voted:{}};
 try{const s=JSON.parse(localStorage.getItem('oddah')||'null');if(s){Object.assign(st,s)}}catch(e){}
 const save=()=>{try{localStorage.setItem('oddah',JSON.stringify({lang:st.lang,size:st.size,hc:st.hc,calm:st.calm,seen:st.seen,name:st.name,bookings:st.bookings,history:st.history,points:st.points,family:st.family,notif:st.notif,season:st.season}))}catch(e){}};
 if(st.seen&&st.name)st.view='home';else st.seen=false;
@@ -342,7 +333,7 @@ const app=document.getElementById('app');
 const SCREENS=[
 ['welcome','الترحيب واختيار اللغة والخط','كبار السن وضعاف البصر يختارون الخط من أول شاشة، وغير الناطقين بالعربية يختارون الإنجليزي'],
 ['home','الرئيسية: المهام والأدوات','قليلو الخبرة يبدؤون من المهمة ("تعليق لوحة") بدل اسم الأداة، وتنبيه موسمي يذكّر الجميع بالخدمة'],
-['tool','تفاصيل الأداة','المبتدئون: خطوات أمان وفيديو. ذوو الإعاقة الحركية: الوزن وخيار توصيل لباب البيت'],
+['tool','تفاصيل الأداة','المبتدئون: خطوات أمان وفيديو. ذوو الإعاقة الحركية: وزن الأداة واضح قبل الحجز'],
 ['book','الحجز','الأسر المشغولة توكّل شخص يستلم برمز خاص. محدودو الدخل يشوفون كل التكلفة قبل التأكيد. الشروط بكلمات بسيطة'],
 ['done','رمز الاستلام','استلام ذاتي بدون تعامل مباشر، مع رمز أرقام كبيرة بديل للـQR'],
 ['mine','حجوزاتي','وقت متبقي واضح، وتمديد بضغطة بدل التأخير والغرامة'],
@@ -514,7 +505,7 @@ home:()=>{const q=st.q.trim().toLowerCase();const list=TOOLS.filter(t=>!q||t.ar.
  return top(greet(),T('sub'))+`<main>${installCard(false)}${intro3dHTML()}
  <label class="search">${ICON.search}<input id="q" type="search" placeholder="${T('search')}" value="${st.q.replace(/"/g,'&quot;')}" aria-label="${T('search')}"></label>
  ${!q?`<h3>${T('task')}</h3><div class="kits">${KITS.map(k=>`<button class="kit" data-kit="${k.id}" aria-pressed="${st.kit===k.id}" style="${st.kit===k.id?'outline:2px solid var(--green)':''}">${ICON[k.ic]}<span><b>${nm(k)}</b><br><small>${k.tools.map(i=>nm(tool(i))).join(' + ')}</small></span></button>`).join('')}</div>
- ${st.season?`<h3></h3><div class="banner"><span><b>${T('season')}</b><p>${T('seasonP')}</p></span><button class="btn small" style="background:#fff;color:var(--deep)" data-tool="washer">${T('book')}</button></div>`:''}`:''}
+ ${st.season?`<h3></h3><div class="banner"><span><b>${T('season')}</b><p>${T('seasonP')}</p></span><button class="btn small" style="background:#fff;color:var(--deep)" data-tool="ladder">${T('book')}</button></div>`:''}`:''}
  <h3>${kitTools?nm(KITS.find(k=>k.id===st.kit)):T('all')}</h3>
  <div class="tools">${(kitTools?kitTools.map(tool):list).map(toolRow).join('')||`<p class="empty">—</p>`}</div>
  <h3>${T('reqTitle')}</h3><div class="card"><p style="margin:0 0 10px;color:var(--soft);font-size:.9em">${T('reqP')}</p><button class="btn alt" data-go="req">${T('reqBtn')}</button></div>
@@ -524,7 +515,6 @@ tool:()=>{const t=tool(st.tool||'drill');return top(nm(t),T('locker'),'home')+`<
  <div class="facts"><div><b>${num(t.day)} ${T('sar')}</b><small>${T('perDay')}</small></div><div><b>${num(t.kg)} ${T('kg')}</b><small>${T('weight')}</small></div><div><b style="font-size:.85em;white-space:normal">${T('lv')[t.lvl-1]}</b><small>${T('levelL')}</small></div></div>
  <p style="font-size:.9em;margin:12px 0 0"><span class="tag ${t.free?'ok':'no'}">${t.free?T('avail'):T('none')}</span> · ${t.dep?T('deposit')+' '+num(t.dep)+' '+T('sar'):T('noDep')}</p>
  <h3>${T('how')}</h3><div class="card"><ol class="steps">${t[st.lang==='ar'?'tipsAr':'tipsEn'].map(x=>`<li>${x}</li>`).join('')}</ol><button class="btn alt small" style="margin-top:8px;width:100%">▶ ${T('video')}</button></div>
- ${t.kg>=6?`<div class="note" style="margin-top:12px">${T('heavy')}</div>`:''}
  <p style="font-size:.85em;color:var(--soft)">${T('where')}</p>
  ${t.free?`<button class="btn" data-go="book">${T('book')}</button>`:`<button class="btn alt" data-act="notify">${T('notify')}</button>`}</main>`+tabs()},
 book:()=>{const t=tool(st.tool||'drill'),dd=st.dur+1,rent=t.day*dd,del=st.deliv?10:0,tot=rent+del+t.dep;
@@ -534,7 +524,6 @@ book:()=>{const t=tool(st.tool||'drill'),dd=st.dur+1,rent=t.day*dd,del=st.deliv?
  <h3>${T('days')}</h3><div class="chips">${T('d').map((x,i)=>`<button class="chip" data-set="dur:${i}" aria-pressed="${st.dur===i}">${x}</button>`).join('')}</div>
  <h3>${T('who')}</h3><div class="chips"><button class="chip" data-set="who:0" aria-pressed="${st.who===0}">${T('me')}${st.name?' ('+st.name+')':''}</button><button class="chip" data-set="who:1" aria-pressed="${st.who===1}">${T('fam')}</button></div>
  ${st.who===1?`<div class="field" style="margin-top:12px"><label for="fam">${T('famName')}</label><input id="fam" value="${st.fam.replace(/"/g,'&quot;')}" placeholder="${T('famPh')}"><small style="color:var(--soft)">${T('famNote')}</small></div>`:''}
- <label class="check"><input type="checkbox" data-tog="deliv" ${st.deliv?'checked':''}><span>${T('deliv')}</span></label>
  <div class="card sum"><div><span>${T('rent')} (${T('d')[st.dur]})</span><b>${num(rent)} ${T('sar')}</b></div>${del?`<div><span>${T('delivL')}</span><b>${num(del)} ${T('sar')}</b></div>`:''}${t.dep?`<div><span>${T('dep2')}</span><b>${num(t.dep)} ${T('sar')}</b></div>`:''}<div class="tot"><span>${T('total')}</span><span>${num(tot)} ${T('sar')}</span></div><small style="color:var(--soft)">${T('pay')}</small></div>
  <div class="note" style="margin-top:12px"><b>${T('termsT')}</b><ul style="margin:6px 0 0;padding-inline-start:18px">${T('terms').map(x=>`<li>${x}</li>`).join('')}</ul></div>
  <label class="check"><input type="checkbox" data-tog="agree" ${st.agree?'checked':''}><span>${T('agree')}</span></label>

@@ -1,5 +1,5 @@
 // Oddah PWA: network first, cache as offline fallback (so updates show up right away)
-const CACHE = 'oddah-v12';
+const CACHE = 'oddah-v14';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './street.jpg', './aerial.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
@@ -12,7 +12,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request).then(r => {
+    fetch(e.request, { cache: 'no-cache' }).then(r => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
       return r;
