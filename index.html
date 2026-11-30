@@ -9,13 +9,16 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>عُدّة Oddah</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <style>
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(plex-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(plex-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(plex-ar-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(plex-la-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(plex-ar-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(plex-la-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
 /* VOICE: calm, neighbourly, plain words; works for a grandmother and a teenager alike
    IDEA: the shared tool locker itself — numbered doors, a key code, a tag on each tool
    PICTURE: the app running inside a phone, beside a list of its screens and who each one serves
-   COLOUR and TYPE: NHC/Oddah deep green field, mint surfaces, one warm coral accent; IBM Plex Sans Arabic
+   COLOUR and TYPE: NHC/Oddah deep green field, mint surfaces, one warm coral accent; IBM Plex Sans Arabic (closest free match to NHC's Basis Grotesque Arabic)
    LAYOUT: desktop = screen index + phone; phone = the app full screen, bottom tab bar */
 :root{color-scheme:light dark;
 --bg:light-dark(#EEF6F2,#0B1512);--paper:light-dark(#FFFFFF,#13221D);--mint:light-dark(#D6F1E4,#1B3A30);
@@ -25,7 +28,7 @@
 :root.big{--fs:20px}:root.huge{--fs:23px}
 :root.hc{--ink:light-dark(#000,#fff);--soft:light-dark(#1d1d1d,#e6e6e6);--line:light-dark(#000,#fff);--green:light-dark(#003326,#A6FFD9)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -110,11 +113,78 @@ details{background:var(--paper);border:1px solid var(--line);border-radius:14px;
 summary{font-weight:600;cursor:pointer;min-height:28px}details p{margin:8px 0 0;color:var(--soft);font-size:.9em}
 .toast{position:absolute;bottom:80px;inset-inline:16px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:.88em;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
-.welcome{flex:1;overflow-y:auto;background:var(--deep);color:#fff;padding:40px 22px 24px;display:grid;align-content:start;gap:18px}
+.welcome{flex:1;overflow-y:auto;background:linear-gradient(180deg,#0b4332e6,#0b4332b3 45%,#0b4332f2),url(aerial.jpg) center/cover;color:#fff;padding:40px 22px 24px;display:grid;align-content:start;gap:18px}
 .welcome h1{font-size:52px;margin:0;line-height:1}.welcome .chip{background:#ffffff14;border-color:#ffffff40;color:#fff}
 .welcome .chip[aria-pressed=true]{background:#fff;color:var(--deep)}
 .welcome .btn{background:#fff;color:var(--deep)}
 .sample{font-size:.7em;color:var(--soft);text-align:center;margin-top:16px}
+
+.i3d{position:relative;border-radius:22px;overflow:hidden;background:#cfd8d4;margin-bottom:14px;aspect-ratio:4/5;isolation:isolate;box-shadow:0 18px 40px -24px #0B4332}
+.i3d .bg{position:absolute;inset:-6%;background:url(street.jpg) center 78%/cover no-repeat;transform-origin:50% 60%;z-index:0}
+.i3d canvas{position:relative;z-index:1}
+.i3d .vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#0b433255 0%,transparent 22%,transparent 62%,#0b4332cc 100%)}
+.i3d .ttl,.i3d .cap,.i3d .ph{z-index:3}
+.i3d .ph{position:absolute;right:12px;bottom:64px;width:31%;max-width:150px;aspect-ratio:9/18.5;background:#0d0f0f;border-radius:22px;padding:5px;box-shadow:0 20px 40px -12px #000a;opacity:0;transform:translateY(120%)}
+.i3d .ph-in{position:relative;height:100%;border-radius:18px;background:#F4FAF7;overflow:hidden;color:#0B4332}
+.i3d .ph-in::before{content:"";position:absolute;top:6px;left:50%;width:34%;height:12px;border-radius:9px;background:#0d0f0f;transform:translateX(-50%)}
+.i3d .ph-st{position:absolute;inset:0;padding:28px 10px 10px;display:none;flex-direction:column;gap:6px;font-size:11px;line-height:1.35}
+.i3d .ph[data-s="1"] .s1,.i3d .ph[data-s="2"] .s2,.i3d .ph[data-s="3"] .s3{display:flex}
+.i3d .ph-st b{font-size:14px;font-weight:800}.i3d .ph-st small{color:#53675F;font-size:10px}
+.i3d .ph-row{display:flex;justify-content:space-between;background:#DDF2E7;border-radius:10px;padding:7px 8px;font-weight:700}
+.i3d .ph-btn{margin-top:auto;background:#0B4332;color:#fff;border-radius:12px;text-align:center;padding:9px 4px;font-weight:800}
+.i3d .ph-qr{margin:4px auto;width:78%;aspect-ratio:1;background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px #DDE8E2;background-image:linear-gradient(90deg,#0B4332 50%,transparent 0),linear-gradient(#0B4332 50%,transparent 0);background-size:12% 12%,12% 12%;background-blend-mode:multiply}
+.i3d .ph-pin{text-align:center;font-weight:800;font-size:16px;letter-spacing:3px;direction:ltr}
+.i3d .ph-ok{width:52px;height:52px;border-radius:50%;background:#19C489;color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800;margin:14px auto 6px}
+.i3d .s3{text-align:center}
+.i3d canvas{display:block;width:100%!important;height:100%!important}
+.i3d .cap{position:absolute;inset-inline:10px;bottom:10px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+@media(max-width:360px){.i3d .ph{width:42%}}
+.i3d .cap span{background:#0B4332;color:#fff;border-radius:999px;padding:6px 12px;font-size:.78em;font-weight:700;box-shadow:0 6px 16px -8px #0B4332}
+.i3d .cap button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#0B4332;font-size:14px;box-shadow:0 4px 12px -6px #0B4332}
+.i3d .ttl{position:absolute;inset-inline-start:12px;top:12px;font-weight:700;font-size:.85em;color:#fff;background:#0b433299;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 13px}
+/* intro animation: person books, scans at the locker screen, door opens, takes the drill (10s loop) */
+.intro{background:#E6F5EE;border-radius:22px;padding:12px 12px 10px;margin-bottom:14px;color:#0B4332}
+.intro h3{margin:2px 4px 6px;font-size:1em}
+.intro svg{display:block;width:100%;height:auto}
+.intro .ln{fill:none;stroke:#0B4332;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.intro .glass{fill:#ffffff;fill-opacity:.55;stroke:#0B4332;stroke-width:1.4}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.steps3 span{font-size:.72em;line-height:1.3;text-align:center;padding:6px 4px;border-radius:10px;background:#ffffff;color:#53675F;font-weight:600}
+.steps3 b{display:block;font-size:1.25em;color:#009C6D}
+#iPerson{animation:iWalk 10s infinite linear}
+#iBob{animation:iBob 10s infinite linear}
+#iArm{transform-box:view-box;transform-origin:118px 108px;animation:iArm 10s infinite ease-in-out}
+#iBeam{opacity:0;animation:iBeam 10s infinite}
+#iPhoneQr{opacity:0;animation:iPhone 10s infinite}
+#iScrIdle{animation:iIdle 10s infinite}
+#iScrOk{opacity:0;animation:iOk 10s infinite}
+#iDoor{transform-box:fill-box;transform-origin:left center;animation:iDoor 10s infinite ease-in-out}
+#iDrill{animation:iDrill 10s infinite ease-in-out}
+#iLed{animation:iLed 10s infinite}
+.steps3 span:nth-child(1){animation:iS1 10s infinite}
+.steps3 span:nth-child(2){animation:iS2 10s infinite}
+.steps3 span:nth-child(3){animation:iS3 10s infinite}
+@keyframes iWalk{0%{transform:translateX(-80px);opacity:1}18%{transform:translateX(0)}88%{transform:translateX(0);opacity:1}95%{transform:translateX(0);opacity:0}100%{transform:translateX(-80px);opacity:0}}
+@keyframes iBob{0%,4%,8%,12%,16%,18%,100%{transform:translateY(0)}2%,6%,10%,14%{transform:translateY(-3px)}}
+@keyframes iArm{0%,20%{transform:rotate(0)}28%,88%{transform:rotate(-40deg)}96%,100%{transform:rotate(0)}}
+@keyframes iPhone{0%,22%{opacity:0}26%,46%{opacity:1}50%,100%{opacity:0}}
+@keyframes iBeam{0%,31%{opacity:0}34%,43%{opacity:1}46%,100%{opacity:0}}
+@keyframes iIdle{0%,44%{opacity:1}46%,88%{opacity:0}92%,100%{opacity:1}}
+@keyframes iOk{0%,44%{opacity:0}46%,88%{opacity:1}92%,100%{opacity:0}}
+@keyframes iLed{0%,44%{fill:#BFE6CF}46%,88%{fill:#00C27F}92%,100%{fill:#BFE6CF}}
+@keyframes iDoor{0%,48%{transform:scaleX(1)}56%,86%{transform:scaleX(.1)}93%,100%{transform:scaleX(1)}}
+@keyframes iDrill{0%,58%{transform:translate(0,0);opacity:1}70%,88%{transform:translate(-100px,17px);opacity:1}95%{transform:translate(-100px,17px);opacity:0}96%,100%{transform:translate(0,0);opacity:0}}
+@keyframes iS1{0%,28%{background:#0B4332;color:#fff}31%,100%{background:#fff;color:#53675F}}
+@keyframes iS2{0%,28%{background:#fff;color:#53675F}31%,52%{background:#0B4332;color:#fff}55%,100%{background:#fff;color:#53675F}}
+@keyframes iS3{0%,52%{background:#fff;color:#53675F}55%,92%{background:#0B4332;color:#fff}95%,100%{background:#fff;color:#53675F}}
+@media(prefers-reduced-motion:reduce){#iPerson,#iBob,#iArm,#iBeam,#iPhoneQr,#iScrIdle,#iScrOk,#iDoor,#iDrill,#iLed,.steps3 span{animation:none!important}#iArm{transform:rotate(-40deg)}#iScrIdle{opacity:0}#iScrOk{opacity:1}#iDoor{transform:scaleX(.1)}#iDrill{transform:translate(-100px,17px)}}
+:root.calm #iPerson,:root.calm #iBob,:root.calm #iArm,:root.calm #iBeam,:root.calm #iPhoneQr,:root.calm #iScrIdle,:root.calm #iScrOk,:root.calm #iDoor,:root.calm #iDrill,:root.calm #iLed,:root.calm .steps3 span{animation:none!important}
+:root.calm #iArm{transform:rotate(-40deg)}:root.calm #iScrIdle{opacity:0}:root.calm #iScrOk{opacity:1}:root.calm #iDoor{transform:scaleX(.1)}:root.calm #iDrill{transform:translate(-100px,17px)}
+.ask{position:absolute;inset:0;z-index:50;background:#06201999;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;align-items:end;padding:14px;animation:askIn .25s ease-out}
+.ask-card{background:var(--paper);color:var(--ink);border-radius:24px;padding:22px 18px 16px;display:grid;gap:10px;text-align:center;box-shadow:0 -10px 40px -10px #0008;max-width:420px;width:100%;margin:auto auto 0}
+.ask-card img{margin:0 auto;border-radius:16px}.ask-card h2{margin:0;font-size:1.2em}.ask-card p{margin:0;color:var(--soft);font-size:.9em}
+.ask-card ol{text-align:start;margin:4px 0;padding-inline-start:22px;font-size:.92em}.ask-card li{margin-bottom:6px}
+@keyframes askIn{from{opacity:0}to{opacity:1}}
 .inst{border-radius:18px;padding:14px 16px;margin-bottom:14px}.inst p{margin:4px 0 10px;font-size:.85em;opacity:.85}.inst ol{margin:8px 0 12px;padding-inline-start:22px;font-size:.9em}.inst li{margin-bottom:6px}.inst small{opacity:.75}
 .empty{color:var(--soft);text-align:center;padding:24px 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -201,6 +271,8 @@ access:'سهولة الاستخدام',size:'حجم الخط',sizes:['عادي',
 reqT:'اطلب أداة',reqName:'وش الأداة؟',reqPh:'مثلاً: خلاط إسمنت',send:'أرسل الطلب',votes:'الأكثر طلباً من جيرانك',vote:'أبيها',voted:'صوّتت',reqDone:'وصل طلبك',
 welcome:'أدواتك وقت حاجتك',wP:'استعر أدوات البيت من خزانة في حيّك، بدل ما تشتريها وتخزّنها.',wLang:'اختر اللغة',wSize:'اختر حجم الخط المريح لك',start:'ابدأ',wNafath:'الدخول برقم الجوال (رمز تحقق)',
 sample:'نموذج أولي، والأسعار والبيانات للتوضيح فقط',
+introT:'كيف تشتغل عُدّة',st1:'احجز من التطبيق',st2:'امسح الرمز عند الخزانة',st3:'افتح واستلم أداتك',scan:'امسح',okB2:'تم · B2',
+askT:'تسمح بتثبيت عُدّة على جوالك؟',askP:'بتنضاف أيقونة عُدّة لشاشتك الرئيسية وتفتح مثل أي تطبيق، بدون متجر تطبيقات وبحجم صغير جداً.',allow:'نعم، ثبّت',notNow:'ليس الآن',
 instT:'ثبّت عُدّة على شاشتك الرئيسية',instP:'يفتح مثل التطبيق، بدون متجر تطبيقات',instBtn:'ثبّت التطبيق',later:'لاحقاً',
 iosT:'ثبّت عُدّة على الآيفون في خطوتين',ios1:'اضغط زر المشاركة',ios1b:'في أسفل Safari',ios2:'اختر «إضافة إلى الشاشة الرئيسية»',ios2b:'ثم اضغط «إضافة»',iosSafari:'افتح الرابط في Safari لتقدر تثبّته',ok:'تمام'},
 en:{
@@ -228,6 +300,8 @@ access:'Accessibility',size:'Text size',sizes:['Normal','Large','Extra large'],h
 reqT:'Request a tool',reqName:'Which tool?',reqPh:'e.g. Cement mixer',send:'Send request',votes:'Most requested by neighbours',vote:'I want it',voted:'Voted',reqDone:'Request sent',
 welcome:'Your tools, when you need them',wP:'Borrow household tools from a locker in your neighbourhood instead of buying and storing them.',wLang:'Choose language',wSize:'Pick a comfortable text size',start:'Start',wNafath:'Sign in with your mobile number (OTP)',
 sample:'Prototype. Prices and data are illustrative only',
+introT:'How Oddah works',st1:'Book in the app',st2:'Scan at the locker',st3:'Open and take your tool',scan:'Scan',okB2:'OK · B2',
+askT:'Allow Oddah to install on your phone?',askP:'An Oddah icon is added to your home screen and opens like any app. No app store, very small size.',allow:'Yes, install',notNow:'Not now',
 instT:'Add Oddah to your home screen',instP:'Opens like an app, no app store needed',instBtn:'Install app',later:'Later',
 iosT:'Install Oddah on iPhone in 2 steps',ios1:'Tap the Share button',ios1b:'at the bottom of Safari',ios2:'Choose “Add to Home Screen”',ios2b:'then tap “Add”',iosSafari:'Open this link in Safari to install it',ok:'Got it'}};
 
@@ -267,9 +341,213 @@ let deferredPrompt=null,instHidden=false;
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isIOSSafari=isIOS&&!/crios|fxios|edgios|instagram|fban|fbav|snapchat|line\//i.test(navigator.userAgent);
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;render()});
+let askShown=false;
+function askModal(){
+ if(askShown||isStandalone())return;let seen=false;try{seen=sessionStorage.getItem('oddahAsk')==='1'}catch(e){}if(seen)return;
+ if(!deferredPrompt&&!isIOS)return;
+ askShown=true;try{sessionStorage.setItem('oddahAsk','1')}catch(e){}
+ const m=document.createElement('div');m.className='ask';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','askT');
+ const ios=!deferredPrompt&&isIOS;
+ m.innerHTML=`<div class="ask-card"><img src="icon-192.png" alt="" width="64" height="64"><h2 id="askT">${T('askT')}</h2><p>${T('askP')}</p>
+  ${ios?(isIOSSafari?`<ol><li>${T('ios1')} ${share} <small>${T('ios1b')}</small></li><li>${T('ios2')} <small>${T('ios2b')}</small></li></ol><button class="btn" data-ask="close">${T('ok')}</button>`:`<p><b>${T('iosSafari')}</b></p><button class="btn" data-ask="close">${T('ok')}</button>`)
+   :`<button class="btn" data-ask="yes">${T('allow')}</button><button class="btn alt" data-ask="close">${T('notNow')}</button>`}</div>`;
+ app.appendChild(m);setTimeout(()=>{const f=m.querySelector('button');f&&f.focus()},50);
+ m.addEventListener('click',ev=>{const b=ev.target.closest('[data-ask]');if(!b&&ev.target!==m)return;
+  if(b&&b.dataset.ask==='yes'&&deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;render()})}
+  m.remove()});
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;render();askModal()});
+window.addEventListener('load',()=>setTimeout(askModal,600));
 window.addEventListener('appinstalled',()=>{deferredPrompt=null;instHidden=true;render()});
 const share='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+
+function intro(){
+ const door=(x,y,w,h)=>`<rect class="glass" x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><circle cx="${x+w-6}" cy="${y+h/2}" r="1.8" fill="#0B4332"/>`;
+ return `<section class="intro" aria-label="${T('introT')}"><h3>${T('introT')}</h3>
+ <svg viewBox="0 0 360 214" role="img" aria-label="${T('st1')}، ${T('st2')}، ${T('st3')}">
+  <rect x="0" y="0" width="360" height="214" rx="14" fill="#E6F5EE"/>
+  <path d="M8 196H352" class="ln" stroke-width="1.4"/>
+  <path d="M30 196c0-30 10-60 18-60s18 30 18 60" fill="#CDEBDB"/><circle cx="48" cy="128" r="16" fill="#CDEBDB"/>
+  <!-- locker -->
+  <rect x="168" y="22" width="176" height="176" rx="6" fill="#DDF2E7" class="ln" style="fill:#DDF2E7"/>
+  <rect x="173" y="28" width="44" height="64" rx="4" fill="#0B4332"/>
+  <g id="iScrIdle"><rect x="181" y="40" width="28" height="28" rx="2" fill="#E6F5EE"/>
+   <path d="M184 43h8v8h-8zM198 43h8v8h-8zM184 57h8v8h-8zM196 55h3v3h-3zM201 60h4v4h-4zM196 62h3v3h-3z" fill="#0B4332"/>
+   <text x="195" y="83" text-anchor="middle" font-size="8" font-weight="700" fill="#E6F5EE">${T('scan')}</text></g>
+  <g id="iScrOk"><circle cx="195" cy="54" r="13" fill="#00C27F"/><path d="M189 54l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+   <text x="195" y="83" text-anchor="middle" font-size="8" font-weight="700" fill="#E6F5EE">${T('okB2')}</text></g>
+  <circle id="iLed" cx="195" cy="98" r="2.6" fill="#BFE6CF"/>
+  ${door(173,104,44,44)}${door(173,151,44,42)}
+  <!-- tall ladder compartment -->
+  <path d="M296 32l-6 70M318 32l6 70M294 46h26M292 62h30M291 78h32M290 94h34" class="ln" stroke-width="1.3"/>
+  ${door(282,28,58,78)}
+  <!-- toolbox + level -->
+  <rect x="295" y="122" width="32" height="20" rx="2" class="ln" fill="#F2C94C" style="fill:#F2C94C"/><path d="M305 122v-5h12v5" class="ln"/>
+  ${door(282,110,58,40)}
+  <rect x="290" y="168" width="42" height="9" rx="2" class="ln" fill="#BFE6CF" style="fill:#BFE6CF"/><circle cx="311" cy="172.5" r="2.4" fill="#009C6D"/>
+  ${door(282,153,58,40)}
+  <!-- column 2 -->
+  <rect x="234" y="40" width="30" height="16" rx="2" class="ln"/><path d="M240 40v-4h18v4" class="ln"/>
+  ${door(220,28,60,36)}
+  <rect x="238" y="118" width="22" height="24" rx="2" class="ln"/><path d="M243 124h12M243 130h12M243 136h8" class="ln" stroke-width="1.2"/>
+  ${door(220,110,60,40)}
+  <path d="M236 168h26M240 176h18" class="ln"/>
+  ${door(220,153,60,40)}
+  <text x="276" y="74" text-anchor="end" font-size="7" font-weight="700" fill="#0B4332" opacity=".55">B2</text>
+  <!-- the drill (behind door B2) -->
+  <g id="iDrill"><rect x="236" y="79" width="22" height="11" rx="3" fill="#009C6D" stroke="#0B4332" stroke-width="1.4"/><rect x="258" y="82" width="8" height="5" rx="1" fill="#0B4332"/><path d="M266 84.5h5" stroke="#0B4332" stroke-width="1.6"/><path d="M242 90l-2 11h8l2-11" fill="#0B4332"/></g>
+  <g id="iDoor"><rect x="220" y="67" width="60" height="40" rx="3" fill="#ffffff" fill-opacity=".72" stroke="#0B4332" stroke-width="1.6"/><circle cx="274" cy="87" r="1.8" fill="#0B4332"/></g>
+  <!-- beam -->
+  <path id="iBeam" d="M146 100L183 62" stroke="#00C27F" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+  <!-- person -->
+  <g id="iPerson"><g id="iBob">
+   <ellipse cx="110" cy="196" rx="18" ry="3" fill="#0B4332" opacity=".12"/>
+   <path d="M96 106q14-8 28 0l4 76q-18 6-36 0z" fill="#FFFFFF" stroke="#0B4332" stroke-width="1.6" stroke-linejoin="round"/>
+   <path d="M102 182v12M118 182v12" class="ln" stroke-width="2.4"/>
+   <circle cx="110" cy="90" r="11" fill="#F1D3B3" stroke="#0B4332" stroke-width="1.6"/>
+   <path d="M98 88q2-13 12-13t12 13q-12-5-24 0z" fill="#0B4332"/>
+   <path d="M100 108l-6 30" class="ln" stroke-width="2.2"/>
+   <g id="iArm"><path d="M118 108l22 14" class="ln" stroke-width="2.4"/>
+    <rect x="137" y="110" width="9" height="16" rx="2" fill="#0B4332"/>
+    <rect id="iPhoneQr" x="138.5" y="112" width="6" height="12" rx="1" fill="#00C27F"/></g>
+  </g></g>
+ </svg>
+ <div class="steps3"><span><b>1</b>${T('st1')}</span><span><b>2</b>${T('st2')}</span><span><b>3</b>${T('st3')}</span></div></section>`}
+
+// ---------- 3D intro (three.js, photoreal-ish locker composited on a destination photo) ----------
+const I3D={r:null,on:true,acc:0,last:0,noEnv:!!window.I3D_NOENV};window.I3D=I3D;
+const FONT='"IBM Plex Sans Arabic",system-ui,sans-serif';
+function intro3dHTML(){
+ if(!window.THREE)return intro();
+ return `<section class="i3d" id="i3dHost" aria-label="${T('introT')}: ${T('st1')}، ${T('st2')}، ${T('st3')}">
+ <div class="bg" id="i3dBg"></div><div class="vig"></div>
+ <span class="ttl">${T('introT')}</span>
+ <div class="ph" id="i3dPh"><div class="ph-in">
+  <div class="ph-st s1"><small>${T('locker')}</small><b>${nm(tool('drill'))}</b><div class="ph-row"><span>${T('door')} B2</span><span>${num(15)} ${T('sar')}</span></div><div class="ph-btn">✓ ${T('doneT')}</div></div>
+  <div class="ph-st s2"><small>${T('doneP')}</small><div class="ph-qr"></div><div class="ph-pin">5 1 2 9</div></div>
+  <div class="ph-st s3"><div class="ph-ok">✓</div><b>${T('st3')}</b><small>${T('remind')}</small></div>
+ </div></div>
+ <div class="cap"><span id="i3dCap">1 · ${T('st1')}</span><button data-act="i3dToggle" aria-label="play/pause">${I3D.on?'❚❚':'▶'}</button></div></section>`}
+function build3d(){
+ const TH=THREE,sc=new TH.Scene();
+ const ren=new TH.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ ren.shadowMap.enabled=true;ren.shadowMap.type=TH.PCFSoftShadowMap;ren.outputEncoding=TH.sRGBEncoding;ren.toneMapping=TH.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;ren.physicallyCorrectLights=true;
+ const cam=new TH.PerspectiveCamera(32,1.45,.1,80);
+ sc.add(new TH.HemisphereLight(0xe8f0f6,0x8a7d6b,1.6));const fill=new TH.DirectionalLight(0xdbe8ff,.8);fill.position.set(5,3,6);sc.add(fill);
+ const sun=new TH.DirectionalLight(0xfff0dc,2.6);sun.position.set(-4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=4;sun.shadow.bias=-.0004;
+ Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-2,near:1,far:20});sc.add(sun);
+ const M=(c,r=.5,m=0,o={})=>new TH.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o));
+ const add=(geo,mat,x,y,z,p=sc,cast=true)=>{const o=new TH.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;p.add(o);return o};
+ const B=(w,h,d,mat,x,y,z,p,c)=>add(new TH.BoxGeometry(w,h,d),mat,x,y,z,p,c);
+ // shadow catcher over the photo
+ const ground=new TH.Mesh(new TH.PlaneGeometry(30,30),new TH.ShadowMaterial({opacity:.32}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;sc.add(ground);
+ const cs=document.createElement('canvas');cs.width=cs.height=128;const cg=cs.getContext('2d');const rg=cg.createRadialGradient(64,64,4,64,64,64);rg.addColorStop(0,'rgba(0,0,0,.55)');rg.addColorStop(1,'rgba(0,0,0,0)');cg.fillStyle=rg;cg.fillRect(0,0,128,128);
+ const contact=new TH.Mesh(new TH.PlaneGeometry(3.6,1.4),new TH.MeshBasicMaterial({map:new TH.CanvasTexture(cs),transparent:true,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.position.set(.2,.003,.05);sc.add(contact);
+ // materials
+ const coat=M(0xF1F1EE,.38,.15),dark=M(0x1B1F1E,.6,.2),brand=M(0x0B4332,.42,.25),steel=M(0xB9BEC0,.3,.6),concrete=M(0x9C9690,.9,0),inner=M(0x2A2F2D,.8,0);
+ const L=new TH.Group();sc.add(L);
+ const W=2.5,H=2.05,D=.62,X0=-W/2;
+ B(W+.12,.14,D+.16,concrete,0,.07,0,L);                // plinth
+ B(W,H,D,dark,0,.14+H/2,0,L);                          // carcass (dark shows through door gaps)
+ B(.06,H,D+.02,brand,X0-.03,.14+H/2,0,L);B(.06,H,D+.02,brand,-X0+.03,.14+H/2,0,L); // side frames
+ B(W+.5,.07,D+.55,brand,0,.14+H+.2,.12,L);            // canopy roof
+ B(.05,.2,.05,steel,X0+.05,.14+H+.08,.25,L);B(.05,.2,.05,steel,-X0-.05,.14+H+.08,.25,L);
+ // brand header with text
+ const hc=document.createElement('canvas');hc.width=1024;hc.height=96;const hx=hc.getContext('2d');const htex=new TH.CanvasTexture(hc);htex.encoding=TH.sRGBEncoding;
+ const drawHead=()=>{hx.fillStyle='#0B4332';hx.fillRect(0,0,1024,96);hx.fillStyle='#EAF6EF';hx.font='700 54px '+FONT;hx.textAlign='center';hx.textBaseline='middle';hx.fillText('عُدّة  ·  Oddah',512,52);htex.needsUpdate=true};
+ const head=add(new TH.PlaneGeometry(W,.23),new TH.MeshStandardMaterial({map:htex,roughness:.5}),0,.14+H-.115,D/2+.002,L,false);
+ const FZ=D/2+.012,doors=[],lights=[];
+ const lab=(txt)=>{const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.fillStyle='#0B4332';x.font='700 40px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,64,34);const t=new TH.CanvasTexture(c);t.encoding=TH.sRGBEncoding;return t};
+ const comp=(x0,y0,w,h,name,interior=true)=>{
+  if(interior){B(w-.03,h-.03,.02,inner,x0+w/2,y0+h/2,-D/2+.03,L,false);
+   const strip=add(new TH.BoxGeometry(w-.1,.015,.02),new TH.MeshStandardMaterial({color:0x222222,emissive:0xFFE2B0,emissiveIntensity:0}),x0+w/2,y0+h-.04,0,L,false);
+   const pl=new TH.PointLight(0xFFD9A0,0,1.2,2);pl.position.set(x0+w/2,y0+h-.1,.1);L.add(pl);lights.push({strip,pl,name})}
+  const pv=new TH.Group();pv.position.set(x0+.006,y0+h/2,FZ);L.add(pv);
+  const d=B(w-.012,h-.012,.022,coat,(w-.012)/2,0,0,pv);
+  const pl2=add(new TH.PlaneGeometry(.12,.06),new TH.MeshBasicMaterial({map:lab(name),transparent:true}),(w-.012)-.1,h/2-.06,.012,pv,false);
+  B(.012,.1,.012,steel,(w-.012)-.05,0,.017,pv);
+  doors.push({pv,name});return pv};
+ // kiosk column
+ const KX=X0,KW=.62;
+ B(KW-.02,H-.02,.02,coat,KX+KW/2,.14+H/2,FZ-.004,L);
+ B(.5,.66,.03,M(0x111414,.25,.3),KX+KW/2,1.52,FZ+.01,L);
+ const sc2=document.createElement('canvas');sc2.width=384;sc2.height=512;const sx=sc2.getContext('2d');const stex=new TH.CanvasTexture(sc2);stex.encoding=TH.sRGBEncoding;
+ const drawScr=ok=>{const g=sx.createLinearGradient(0,0,0,512);g.addColorStop(0,'#0E5A44');g.addColorStop(1,'#08352A');sx.fillStyle=g;sx.fillRect(0,0,384,512);sx.textAlign='center';sx.textBaseline='middle';
+  sx.fillStyle='#BFE6CF';sx.font='700 30px '+FONT;sx.fillText('عُدّة',192,46);
+  if(ok){sx.fillStyle='#19C489';sx.beginPath();sx.arc(192,230,96,0,7);sx.fill();sx.strokeStyle='#fff';sx.lineWidth=20;sx.lineCap='round';sx.lineJoin='round';sx.beginPath();sx.moveTo(146,232);sx.lineTo(180,266);sx.lineTo(242,198);sx.stroke();sx.fillStyle='#fff';sx.font='700 44px '+FONT;sx.fillText(T('door')+' B2',192,392);sx.font='500 28px '+FONT;sx.fillStyle='#BFE6CF';sx.fillText(T('st3'),192,446)}
+  else{sx.strokeStyle='#19C489';sx.lineWidth=6;const r=[[96,130],[288,130],[96,330],[288,330]];sx.beginPath();r.forEach(([a,b],i)=>{const dx=i%2?-1:1,dy=i<2?1:-1;sx.moveTo(a,b+dy*40);sx.lineTo(a,b);sx.lineTo(a+dx*40,b)});sx.stroke();
+   sx.fillStyle='#fff';sx.font='700 30px '+FONT;sx.fillText(T('st2'),192,404);sx.font='500 26px '+FONT;sx.fillStyle='#BFE6CF';sx.fillText('QR · PIN',192,452);
+   sx.fillStyle='#ffffff22';sx.fillRect(120,160,144,140)}
+  stex.needsUpdate=true};
+ const scr=add(new TH.PlaneGeometry(.44,.58),new TH.MeshBasicMaterial({map:stex,toneMapped:false}),KX+KW/2,1.52,FZ+.027,L,false);
+ const scanLine=add(new TH.PlaneGeometry(.4,.008),new TH.MeshBasicMaterial({color:0x6CFFC4,transparent:true,opacity:0,toneMapped:false}),KX+KW/2,1.52,FZ+.03,L,false);
+ B(.18,.1,.04,M(0x111414,.3,.3),KX+KW/2,1.08,FZ+.01,L); // scanner
+ const scanLed=add(new TH.PlaneGeometry(.12,.04),new TH.MeshBasicMaterial({color:0x1d5c47,toneMapped:false}),KX+KW/2,1.08,FZ+.031,L,false);
+ comp(KX,.16,KW,.72,'A1');
+ // compartments: column 2 (B) and 3 (C)
+ const C2=KX+KW+.01,CW=.92,C3=C2+CW+.01,CW3=W-(KW+CW+.02);
+ const ys=[.16,.62,1.08,1.6],hs=[.45,.45,.51,.58];
+ ['B4','B3','B2','B1'].forEach((n,i)=>comp(C2,.14+ys[i]-.0,CW,hs[i]-.01,n));
+ comp(C3,1.1,CW3,1.08,'C1');comp(C3,.63,CW3,.46,'C2');comp(C3,.16,CW3,.46,'C3');
+ const B2=doors.find(d=>d.name==='B2').pv,B2L=lights.find(l=>l.name==='B2');
+ const by=.14+1.08,bh=.5; // B2 box
+ // drill (realistic-ish proportions)
+ const drill=new TH.Group();L.add(drill);
+ const teal=M(0x0E7C5A,.45,.1),blk=M(0x151717,.7,0),chrome=M(0xCCCCCC,.25,.6);
+ const hous=add(new TH.CylinderGeometry(.055,.06,.22,32),teal,0,0,0,drill);hous.rotation.z=Math.PI/2;
+ const rear=add(new TH.SphereGeometry(.06,24,16),teal,-.11,0,0,drill);rear.scale.set(.6,1,1);
+ const chk=add(new TH.CylinderGeometry(.03,.042,.07,24),blk,.145,0,0,drill);chk.rotation.z=Math.PI/2;
+ const bit=add(new TH.CylinderGeometry(.006,.006,.12,12),chrome,.24,0,0,drill);bit.rotation.z=Math.PI/2;
+ const grip=add(new TH.BoxGeometry(.06,.17,.07),blk,-.035,-.11,0,drill);grip.rotation.z=.18;
+ add(new TH.BoxGeometry(.12,.06,.1),teal,-.05,-.21,0,drill);
+ drill.scale.setScalar(1.45);const DR0=new TH.Vector3(C2+CW/2,by+.24,-.05);drill.position.copy(DR0);
+ // a couple of other visible items behind B2's neighbours are hidden by doors; that's realistic.
+ L.position.set(.2,0,0);L.rotation.y=-.12;
+ const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
+ const V3=(x,y,z)=>new TH.Vector3(x,y,z),mix=(a,b,k)=>a.clone().lerp(b,k);
+ const camWide=V3(1.5,1.65,8.6),lkWide=V3(.25,2.0,0),camScr=V3(-.15,1.55,3.6),lkScr=V3(-.7,1.4,.2),camB2=V3(.95,1.7,3.0),lkB2=V3(.15,1.3,.2);
+ let scrOk=null,fontsReady=false;
+ const redraw=()=>{drawHead();drawScr(!!scrOk)};redraw();
+ if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('700 40px "IBM Plex Sans Arabic"'),document.fonts.load('500 28px "IBM Plex Sans Arabic"')]).then(()=>{fontsReady=true;redraw()}).catch(()=>{})}
+ const tmpW=new TH.Vector3();
+ const frame=t=>{
+  // camera path: wide -> screen -> B2 -> pull back
+  const k1=sm(1.6,3.4,t),k2=sm(5.0,6.0,t),k3=sm(9.2,11.6,t);
+  let cp=mix(camWide,camScr,k1),lk=mix(lkWide,lkScr,k1);cp=mix(cp,camB2,k2);lk=mix(lk,lkB2,k2);cp=mix(cp,camWide,k3);lk=mix(lk,lkWide,k3);
+  cp.x+=Math.sin(t*.6)*.04;cp.y+=Math.sin(t*.9)*.02;cam.position.copy(cp);cam.lookAt(lk);
+  const bg=document.getElementById('i3dBg');if(bg){const z=1+.12*Math.max(k1-k3,0)+.05*(k2-k3>0?k2-k3:0);bg.style.transform=`scale(${z.toFixed(3)}) translateX(${((cp.x-.9)*-2).toFixed(1)}%)`}
+  // screen + scan
+  const scanning=t>3.6&&t<4.8;scanLine.material.opacity=scanning?.9:0;scanLine.position.y=1.52+Math.sin(t*7)*.25;
+  scanLed.material.color.setHex(scanning?0x6CFFC4:(t>=4.8&&t<10.6?0x19C489:0x1d5c47));
+  const ok=t>=4.8&&t<10.6;if(ok!==scrOk){scrOk=ok;drawScr(ok)}
+  // door B2 + interior light
+  const op=sm(5.5,6.4,t)*(1-sm(10.2,11.2,t));B2.rotation.y=-1.65*op;
+  B2L.pl.intensity=1.6*op;B2L.strip.material.emissiveIntensity=2.5*op;
+  // drill slides out toward the viewer then rests on the ledge
+  const out=sm(6.4,7.6,t)*(1-sm(10.0,10.8,t));drill.position.set(DR0.x,DR0.y+.03*out,DR0.z+.62*out);drill.rotation.y=-.5*out;drill.rotation.z=.08*out;
+  // phone overlay
+  const ph=document.getElementById('i3dPh');if(ph){const show=sm(.6,1.4,t)*(1-sm(10.6,11.4,t));ph.style.transform=`translateY(${((1-show)*120).toFixed(1)}%) rotate(${((1-show)*6).toFixed(2)}deg)`;ph.style.opacity=show.toFixed(2);
+   const s=t<3.2?'1':t<6.4?'2':'3';if(ph.dataset.s!==s)ph.dataset.s=s}
+  const cap=document.getElementById('i3dCap');if(cap){const n=t<3.2?1:t<6.4?2:3,txt=n+' · '+T('st'+n);if(cap.textContent!==txt)cap.textContent=txt}
+ };
+ I3D.r={ren,sc,cam,frame};
+}
+function mount3d(){
+ const host=document.getElementById('i3dHost');if(!host||!window.THREE)return;
+ try{if(!I3D.r){build3d();requestAnimationFrame(loop3d)}}catch(e){console.error(e);I3D.r=null;return}
+ const c=I3D.r.ren.domElement;if(c.parentNode!==host)host.insertBefore(c,host.querySelector('.vig'));
+ const w=host.clientWidth||340,h=host.clientHeight||230;I3D.r.ren.setSize(w,h,false);I3D.r.cam.aspect=w/h;I3D.r.cam.updateProjectionMatrix();
+ const still=st.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;if(still){I3D.r.frame(7.8);I3D.r.ren.render(I3D.r.sc,I3D.r.cam)}
+}
+function loop3d(now){
+ requestAnimationFrame(loop3d);if(!I3D.r)return;
+ const host=document.getElementById('i3dHost');const dt=I3D.last?Math.min(.1,(now-I3D.last)/1000):0;I3D.last=now;
+ if(!host||!host.isConnected||document.hidden)return;
+ const still=st.calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(I3D.on&&!still)I3D.acc=(I3D.acc+dt)%12;
+ I3D.r.frame(still?7.8:I3D.acc);I3D.r.ren.render(I3D.r.sc,I3D.r.cam);
+}
+window.addEventListener('resize',()=>mount3d());
 function installCard(dark){
  if(isStandalone()||instHidden)return '';
  const st2=dark?'background:#ffffff14;border:1px solid #ffffff40;color:#fff':'background:var(--paper);border:1.5px solid var(--green)';
@@ -285,7 +563,7 @@ welcome:()=>`<div class="welcome"><div><h1>عُدّة</h1><p style="margin:4px 0
  ${installCard(true)}<button class="btn" data-act="start">${T('start')}</button><p class="center" style="margin:0;opacity:.75;font-size:.8em">${T('wNafath')}</p></div>`,
 home:()=>{const q=st.q.trim().toLowerCase();const list=TOOLS.filter(t=>!q||t.ar.includes(q)||t.en.toLowerCase().includes(q));
  const kitTools=st.kit?KITS.find(k=>k.id===st.kit).tools:null;
- return top(T('hi'),T('sub'))+`<main>${installCard(false)}
+ return top(T('hi'),T('sub'))+`<main>${installCard(false)}${intro3dHTML()}
  <label class="search">${ICON.search}<input id="q" type="search" placeholder="${T('search')}" value="${st.q.replace(/"/g,'&quot;')}" aria-label="${T('search')}"></label>
  ${!q?`<h3>${T('task')}</h3><div class="kits">${KITS.map(k=>`<button class="kit" data-kit="${k.id}" aria-pressed="${st.kit===k.id}" style="${st.kit===k.id?'outline:2px solid var(--green)':''}">${ICON[k.ic]}<span><b>${nm(k)}</b><br><small>${k.tools.map(i=>nm(tool(i))).join(' + ')}</small></span></button>`).join('')}</div>
  ${st.season?`<h3></h3><div class="banner"><span><b>${T('season')}</b><p>${T('seasonP')}</p></span><button class="btn small" style="background:#fff;color:var(--deep)" data-tool="washer">${T('book')}</button></div>`:''}`:''}
@@ -361,7 +639,7 @@ function qr(seed){let s=+seed,c='';const n=21,u=7;const R=()=>(s=(s*9301+49297)%
 let tt;function toast(m){let e=app.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';app.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 
 function apply(){const r=document.documentElement;r.lang=st.lang;r.dir=st.lang==='ar'?'rtl':'ltr';r.classList.toggle('big',st.size===1);r.classList.toggle('huge',st.size===2);r.classList.toggle('hc',st.hc);r.classList.toggle('calm',st.calm)}
-function render(focus){apply();app.innerHTML=(V[st.view]||V.home)();drawIndex();
+function render(focus){apply();app.innerHTML=(V[st.view]||V.home)();drawIndex();mount3d();
  if(focus){const e=document.getElementById(focus);if(e){e.focus();const v=e.value;e.value='';e.value=v}}
  try{if(location.hash.slice(1)!==st.view)history.replaceState(null,'','#'+st.view)}catch(e){}}
 function go(v){st.view=v;if(v==='book'&&!st.tool)st.tool='drill';render();const m=app.querySelector('main');if(m)m.scrollTop=0}
@@ -379,6 +657,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-too
   if(a==='lang'){st.lang=st.lang==='ar'?'en':'ar';save();render()}
   if(a==='start'){st.seen=true;save();go('home')}
   if(a==='install'&&deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;render()})}
+  if(a==='i3dToggle'){I3D.on=!I3D.on;b.textContent=I3D.on?'❚❚':'▶'}
   if(a==='instLater'){instHidden=true;render()}
   if(a==='notify'){toast('✓ '+T('notify'))}
   if(a==='confirm'){const t=tool(st.tool);const pin=String(1000+Math.floor(Math.random()*9000));
